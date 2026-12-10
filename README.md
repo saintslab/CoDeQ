@@ -7,13 +7,68 @@ Compression with a Dead-Zone Quantizer for differentiable joint pruning and quan
 Use Python 3.10+, `uv`, and an NVIDIA GPU for training.
 
 ```bash
-git clone https://github.com/jonathanwww/CoDeQ.git
+git clone https://github.com/saintslab/CoDeQ.git
 cd CoDeQ
 uv sync --locked
 uv run --locked python sweep.py run --config configs/selected/resnet20_cifar10_mp.json
 ```
 
 This downloads CIFAR-10 into `data/` and runs the three saved ResNet-20 MP seeds. Add `--dry-run` to preview a run or `--out_dir` to choose its output directory.
+
+## Quickstart
+
+Apply CoDeQ to any PyTorch model with `nn.Conv2d` or `nn.Linear` layers:
+
+```python
+from functools import partial
+import torch
+from codeq.config import Config
+from codeq.quantization import attach, param_groups, project_thetas
+from codeq.resource_cost import SparseBOPCost
+from codeq.utils.metrics import measure, tracker
+
+cfg = Config(
+    lr=1e-3,
+    weight_decay=1e-4,
+    learn_bits=True,                 # False for fixed-bit (e.g. w_bits=4, bit_backward="ste")
+    min_bits=2,
+    max_bits=8,
+    bit_backward="adjacent",
+    dz_lr=5e-5,
+    bit_lr=5e-5,
+    bop_cost_lambda=10.0,
+    bop_cost_density="retained_span",
+)
+
+model = ...  # any nn.Module with Conv2d / Linear layers
+
+# Attach CoDeQ weight (and optional activation) quantizers
+attach(model, cfg)
+
+# Separate model and quantizer parameter groups (theta_dz, theta_bit),
+# and project thetas back to valid bounds after each optimizer step
+optimizer = torch.optim.AdamW(param_groups(model, cfg))
+optimizer.register_step_post_hook(
+    partial(project_thetas, min_theta_bit=cfg.min_bits / cfg.max_bits)
+)
+
+# Joint BOP compression penalty and metrics tracker
+model.eval()
+bop_tracker = tracker(model, example_inputs)
+bop_cost = SparseBOPCost(bop_tracker, cfg)
+
+model.train()
+for x, y in train_loader:
+    loss = criterion(model(x), y) + cfg.bop_cost_lambda * bop_cost()
+    optimizer.zero_grad(set_to_none=True)
+    loss.backward()
+    optimizer.step()
+
+model.eval()
+stats = measure(model, bop_tracker)  # bops (%), sparsity (%), mean_bits
+```
+
+`attach(model, cfg)` parametrizes every `nn.Conv2d` and `nn.Linear` layer with `DeadZoneQuantizer` (set `act_bits < 32` to also quantize activations). During evaluation, wrap inference in `with torch.nn.utils.parametrize.cached():` to reuse quantized weights across batches.
 
 ## Paper experiments
 
