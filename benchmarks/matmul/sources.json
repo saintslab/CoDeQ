@@ -1,0 +1,182 @@
+{
+  "description": "Only reusable matrix kernels and required pinned upstream headers; no historical harnesses or results. Local adapters are derived from the validated 2026-11-04 matrix sources and the 2026-10-17 FP16 control.",
+  "files": [
+    {
+      "path": "native/marlin.cu",
+      "input_sha256": "4c440b44997d2e4ab952a3c765c61bd81280de4450f5484ce3566caeaea8c05e",
+      "sha256": "5df69c0f5c96da2b236db1ec0398a16a978de944df8b15b0fecab0dd3c014860",
+      "modified": true
+    },
+    {
+      "path": "native/marlin.cuh",
+      "input_sha256": "bb52d42eb37ab6ea081f9f688a8dfffc195556aac1592a7f3b3670e3c76ec02c",
+      "sha256": "e71fce8c559ce74022aee26d1c1821bc735e7bab93faf2346ec92179fcf652c0",
+      "modified": true
+    },
+    {
+      "path": "native/flash.cu",
+      "input_sha256": "a7de5f27d838265c52a52be1b04874128a35d7847603a69d6aa8904b3d3ec9e8",
+      "sha256": "3ceac3a5feb5b2c7a6f505ffcc2695ab17f172a1e3a4abad6e5bb6b3bc02792c",
+      "modified": true
+    },
+    {
+      "path": "native/flash.cuh",
+      "input_sha256": "4d3e423ce14cf0231041d01033e0e57a60ea94771f491743c70087a6d46ef5f9",
+      "sha256": "925cd0ec4aa1164479ef9b809847551c84a32bf33b8110eef28514acf54045e2",
+      "modified": true,
+      "helper_source": {
+        "vendor": "flash_llm",
+        "path": "csrc/SpMM_Kernel.cuh",
+        "input_sha256": "bb892d223ce5b34f85faf41b88300e6401eb940f42b5cdacb266f665e2c65b68",
+        "retained_functions": [
+          "SpMM_InitSharedMemory"
+        ]
+      }
+    },
+    {
+      "path": "native/spinfer.cu",
+      "input_sha256": "c5f37aed61d1e2e91d5d30134abcfadc2a2653ed49ac46c9d541381653d22e52",
+      "sha256": "f094b1da28dce4e4b29e8ffed3c51637a68979e0a900ed9d9a8fe1a781841595",
+      "modified": true
+    },
+    {
+      "path": "native/spinfer.cuh",
+      "input_sha256": "c01d5e4bcd79d31c7219aa0aeb0ca0fb9829bb4afc8e656157ef3f1ac3791b6f",
+      "sha256": "738e06d80e1ab4746a8f4e583e3d8fe324efa21bc627195df6aaac2818370226",
+      "modified": true,
+      "helper_source": {
+        "vendor": "spinfer",
+        "path": "csrc/SpMM_Kernel.cuh",
+        "input_sha256": "3bef160d5e79ed7e71ff2404d17d42ce0d236b592c502b600a1d0dd7721f039d",
+        "retained_functions": [
+          "maskloadingv1",
+          "SpMM_LoadFragAwithBitmapFromShem"
+        ]
+      }
+    },
+    {
+      "path": "native/dense.cu",
+      "input_sha256": "8383a5ffec2f5ac52503eff040ea141313f02697fbf424e4f15d3e9e87993742",
+      "sha256": "cc02ec3b4ffdd30a55eef8a9fef545518468e31b5975d232fe9883e954a6d454",
+      "modified": true
+    },
+    {
+      "path": "native/vendor/flash_llm/csrc/AsyncCopy_PTX.cuh",
+      "input_sha256": "e8d3a7e9bf597785ec18d86bb0e4743159e7699bdd084e077f5adabf28339819",
+      "sha256": "39c92ea9d006efc0d5f64233ad998fc065c50f034cca4aede79950dcf05e492d",
+      "modified": true
+    },
+    {
+      "path": "native/vendor/flash_llm/csrc/MMA_PTX.cuh",
+      "input_sha256": "0d818101cbdc677a3e3fe082661899b94dd0e82d75fe4e3e3a586a073ec0e49c",
+      "sha256": "9e91878d44590b41c3529d89b4614a2da4cad511cb83a645da23f2c5a8600530",
+      "modified": true
+    },
+    {
+      "path": "native/vendor/flash_llm/csrc/MatMulUtilities.cuh",
+      "input_sha256": "f9a689a4ffbca87eda90fc1f689453bcf803e60bd8ee814913f1f2d9c77da40a",
+      "sha256": "5cd228157e3303b498bcd69b4b614338c960c8af7e98ac1388dd30a66c81af8a",
+      "modified": true
+    },
+    {
+      "path": "native/vendor/flash_llm/csrc/Reduction_Kernel.cuh",
+      "input_sha256": "e0e6f8ec3342086e574f9ddfb98ebbaa5438777f7541a25eda568ec490b23aa6",
+      "sha256": "e0e6f8ec3342086e574f9ddfb98ebbaa5438777f7541a25eda568ec490b23aa6",
+      "modified": false
+    },
+    {
+      "path": "native/vendor/flash_llm/csrc/TilingConfig.h",
+      "input_sha256": "d2c3b743fe3c0b0fee7cb5900a5811b849344ed8ed4dd5ad52f13679c094d38b",
+      "sha256": "4d5c047b0d6bcee05b7846a99690b9c7067d826785b052e494288ee12e2157d3",
+      "modified": true
+    },
+    {
+      "path": "native/vendor/flash_llm/LICENSE",
+      "input_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "modified": false
+    },
+    {
+      "path": "native/vendor/flash_llm/SOURCE.json",
+      "input_sha256": "db1326787f31952e2678dde4ea54a64815a43fcd2f4f481e1c296dfac2885f2c",
+      "sha256": "ed41bd0d6ca6c965d439b2335b38da4b862e1be1fb5970d7a2b0809c17a01c11",
+      "modified": true
+    },
+    {
+      "path": "native/vendor/spinfer/csrc/AsyncCopy_PTX.cuh",
+      "input_sha256": "a0b2906b5666b40ad5e4738a52ddc748da173c99a7880b0fff23ccf2fb501de7",
+      "sha256": "a0b2906b5666b40ad5e4738a52ddc748da173c99a7880b0fff23ccf2fb501de7",
+      "modified": false
+    },
+    {
+      "path": "native/vendor/spinfer/csrc/MMA_PTX.cuh",
+      "input_sha256": "c925f633d111a77a34e4afd198866da647a5da942ea7be3a958d2add36fa465b",
+      "sha256": "e390ea7d9291a8586be21f8c0188a5a3a5835e58664afa9578829e910dcdb5f3",
+      "modified": true
+    },
+    {
+      "path": "native/vendor/spinfer/csrc/MatMulUtilities.cuh",
+      "input_sha256": "75e79b5ec83281c9ba1f3dbdbf8625a2cd16cb77c7929f25ef492e84104ff929",
+      "sha256": "8231315f742d361d8893dba84e1196fed919bf623a1e0913908b9d26edf23a0d",
+      "modified": true
+    },
+    {
+      "path": "native/vendor/spinfer/csrc/Reduction_Kernel.cuh",
+      "input_sha256": "e0e6f8ec3342086e574f9ddfb98ebbaa5438777f7541a25eda568ec490b23aa6",
+      "sha256": "e0e6f8ec3342086e574f9ddfb98ebbaa5438777f7541a25eda568ec490b23aa6",
+      "modified": false
+    },
+    {
+      "path": "native/vendor/spinfer/csrc/TilingConfig.h",
+      "input_sha256": "0e5a842e6240d33bf7e0c1d95cfb12c76cba4367cc398c5ffcfd853ffb569b36",
+      "sha256": "52168a9ab5c1ddce38cc42b7320504854a9431ed46dfbb713a8c66ae2b5b5d86",
+      "modified": true
+    },
+    {
+      "path": "native/vendor/spinfer/LICENSE",
+      "input_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "modified": false
+    },
+    {
+      "path": "native/vendor/spinfer/SOURCE.json",
+      "input_sha256": "0c4751b82a63abe73995ad6fa173e086ca9f2afd08b7a047e5ae91d04e58dc66",
+      "sha256": "1d5e86e666e9c791725ec50a6b56499fd482706aadff80559b9ce767573b87f1",
+      "modified": true
+    },
+    {
+      "path": "native/vendor/marlin/LICENSE",
+      "input_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "modified": false
+    },
+    {
+      "path": "native/vendor/marlin/SOURCE.json",
+      "input_sha256": "93acaaa627553aeb738f4a0193454503dac223b687c603b7c3c09224a481363a",
+      "sha256": "9e37a5dd6b2df6b81495fea77305a02dc218f425a7b7c972256ecdc10c10ad9d",
+      "modified": true
+    },
+    {
+      "path": "native/vendor/flash_llm/csrc/packing.hpp",
+      "input_sha256": "5a9a2eeb73cc68b516d8abc1b2ce942225ea0b7d728ed3d09807825ead60a056",
+      "sha256": "8e5895264a2b164b34a5b0ff4bf5094d0418000ef56d086a7fdc38b3638045d2",
+      "modified": true,
+      "source_file": "csrc/SpMM_API.cu",
+      "retained_functions": [
+        "BankID_Minimum",
+        "BankID_Maximum",
+        "InitSparseMatrixA_API"
+      ]
+    },
+    {
+      "path": "native/vendor/spinfer/csrc/packing.hpp",
+      "input_sha256": "d094202a379404c5e80a50b93166b16c86e7d9bf0d1c079f601158f37b865efc",
+      "sha256": "f5d8bcddfc6160df3f7e30e5bc8a8343821fd0f9e01bd66347c4a20c9bf72c6a",
+      "modified": true,
+      "source_file": "csrc/SpMM_API.cu",
+      "retained_functions": [
+        "InitSparseMatrixA_bitmap"
+      ]
+    }
+  ]
+}

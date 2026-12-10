@@ -1,0 +1,13 @@
+{
+  "matrices": [[256, 256]],
+  "rows": [8, 128],
+  "sparsities": [0, 0.8, 0.99],
+  "seeds": [17],
+  "methods": ["fp16", "cusparse", "marlin", "flash", "spinfer"],
+  "rounds": 1,
+  "samples": 5,
+  "warmup": 3,
+  "settle_ms": 20,
+  "flush_mib": 160,
+  "quick": true
+}

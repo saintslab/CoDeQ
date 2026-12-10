@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/AlibabaResearch/flash-llm",
+  "commit": "1d2828ac63fac1bc8dd80f54adfac0e9494399bc",
+  "license": "Apache-2.0",
+  "files": [
+    "LICENSE",
+    "csrc/AsyncCopy_PTX.cuh",
+    "csrc/MMA_PTX.cuh",
+    "csrc/MatMulUtilities.cuh",
+    "csrc/Reduction_Kernel.cuh",
+    "csrc/TilingConfig.h",
+    "csrc/packing.hpp"
+  ],
+  "note": "Host packing functions extracted from csrc/SpMM_API.cu; unused upstream launchers, kernels, and file tools omitted. Source hashes and retained functions are recorded in ../../../sources.json."
+}

@@ -1,0 +1,6 @@
+{
+  "configs": [
+    "../../configs/selected/simplevit_cifar10_w4.json",
+    "../../configs/selected/simplevit_cifar10_mp.json"
+  ]
+}

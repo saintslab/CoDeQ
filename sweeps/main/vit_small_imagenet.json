@@ -1,0 +1,6 @@
+{
+  "configs": [
+    "../../configs/selected/vit_small_imagenet_w4.json",
+    "../../configs/selected/vit_small_imagenet_mp.json"
+  ]
+}

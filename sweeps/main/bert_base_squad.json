@@ -1,0 +1,6 @@
+{
+  "configs": [
+    "../../configs/selected/bert_base_squad_w4.json",
+    "../../configs/selected/bert_base_squad_mp.json"
+  ]
+}

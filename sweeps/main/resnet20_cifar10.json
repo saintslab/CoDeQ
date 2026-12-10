@@ -1,0 +1,6 @@
+{
+  "configs": [
+    "../../configs/selected/resnet20_cifar10_w4.json",
+    "../../configs/selected/resnet20_cifar10_mp.json"
+  ]
+}

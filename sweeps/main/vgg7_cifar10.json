@@ -1,0 +1,6 @@
+{
+  "configs": [
+    "../../configs/selected/vgg7_cifar10_w4.json",
+    "../../configs/selected/vgg7_cifar10_mp.json"
+  ]
+}

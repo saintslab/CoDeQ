@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/HPMLL/SpInfer_EuroSys25",
+  "commit": "2410ef77998c90a9fa7eea88274b497141230e91",
+  "license": "Apache-2.0",
+  "files": [
+    "LICENSE",
+    "csrc/AsyncCopy_PTX.cuh",
+    "csrc/MMA_PTX.cuh",
+    "csrc/MatMulUtilities.cuh",
+    "csrc/Reduction_Kernel.cuh",
+    "csrc/TilingConfig.h",
+    "csrc/packing.hpp"
+  ],
+  "note": "Host packing functions extracted from csrc/SpMM_API.cu; unused upstream launchers, kernels, and file tools omitted. Source hashes and retained functions are recorded in ../../../sources.json."
+}

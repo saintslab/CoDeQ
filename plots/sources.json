@@ -1,0 +1,68 @@
+{
+  "description": "Native run recipes for optional CSV export.",
+  "dataset": "cifar10",
+  "evaluation_split": "Official CIFAR-10 test split",
+  "metric_convention": "Final epoch; no best-epoch or BatchNorm-refresh scores. BOPs are percentages of dense FP32 Conv/Linear BOPs; QK/AV excluded.",
+  "groups": {
+    "simplevit_cifar10_mp": {
+      "config": "configs/selected/simplevit_cifar10_mp.json",
+      "layers": true,
+      "history_seeds": [
+        1910200506
+      ]
+    },
+    "resnet20_cifar10_mp_grad_ste": {
+      "config": "configs/ablations/resnet20_cifar10_mp_grad_ste.json",
+      "history_seeds": [
+        42,
+        43,
+        44
+      ],
+      "history_window": [
+        301,
+        350
+      ]
+    },
+    "resnet20_cifar10_mp_grad_adjacent": {
+      "config": "configs/ablations/resnet20_cifar10_mp_grad_adjacent.json",
+      "history_seeds": [
+        42,
+        43,
+        44
+      ],
+      "history_window": [
+        301,
+        350
+      ]
+    },
+    "resnet20_cifar10_w4_codeq_lambda1": {
+      "config": "configs/ablations/resnet20_cifar10_w4_codeq_lambda1.json"
+    },
+    "resnet20_cifar10_w4_codeq_lambda5": {
+      "config": "configs/ablations/resnet20_cifar10_w4_codeq_lambda5.json"
+    },
+    "resnet20_cifar10_w4_codeq_lambda6p25": {
+      "config": "configs/ablations/resnet20_cifar10_w4_codeq_lambda6p25.json"
+    },
+    "resnet20_cifar10_w4_codeq_lambda10": {
+      "config": "configs/ablations/resnet20_cifar10_w4_codeq_lambda10.json"
+    },
+    "resnet20_cifar10_w4_codeq_lambda15": {
+      "config": "configs/ablations/resnet20_cifar10_w4_codeq_lambda15.json"
+    },
+    "resnet20_cifar10_w4_codeq_lambda18": {
+      "config": "configs/ablations/resnet20_cifar10_w4_codeq_lambda18.json"
+    }
+  },
+  "diagnostics": {
+    "configs": [
+      "configs/ablations/resnet20_cifar10_w4_codeq_lambda10.json",
+      "configs/ablations/resnet20_cifar10_w4_codeq_lambda15.json",
+      "configs/ablations/resnet20_cifar10_w4_codeq_lambda6p25.json",
+      "configs/ablations/resnet20_cifar10_w4_prune_uniform_lambda0p1.json",
+      "configs/ablations/resnet20_cifar10_w4_prune_uniform_lambda10.json",
+      "configs/ablations/resnet20_cifar10_w4_prune_uniform_lambda5.json"
+    ],
+    "mse_definition": "Mean (Q(w)-clip(w,-R,R))^2 over actual nonzero outputs, computed from native final-epoch diagnostics."
+  }
+}

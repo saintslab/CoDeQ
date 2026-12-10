@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/IST-DASLab/marlin",
+  "commit": "1f25790bdd49fba53106164a24666dade68d7c90",
+  "license": "Apache-2.0",
+  "files": [
+    "LICENSE"
+  ],
+  "note": "Vendored source subset. CoDeQ adaptations and actual input/current file hashes are recorded in ../../../sources.json."
+}

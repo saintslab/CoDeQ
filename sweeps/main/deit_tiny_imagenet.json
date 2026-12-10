@@ -1,0 +1,6 @@
+{
+  "configs": [
+    "../../configs/selected/deit_tiny_imagenet_w4.json",
+    "../../configs/selected/deit_tiny_imagenet_mp.json"
+  ]
+}

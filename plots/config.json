@@ -1,0 +1,51 @@
+{
+  "trajectory": {
+    "group": "simplevit_cifar10_mp"
+  },
+  "stability": {
+    "groups": {
+      "resnet20_cifar10_mp_grad_ste": "Analytic bit STE",
+      "resnet20_cifar10_mp_grad_adjacent": "Adjacent grids"
+    },
+    "window": [301, 350],
+    "x_ticks": [310, 330, 350]
+  },
+  "lambda_sensitivity": {
+    "groups": {
+      "resnet20_cifar10_w4_codeq_lambda1": 1,
+      "resnet20_cifar10_w4_codeq_lambda5": 5,
+      "resnet20_cifar10_w4_codeq_lambda6p25": 6.25,
+      "resnet20_cifar10_w4_codeq_lambda10": 10,
+      "resnet20_cifar10_w4_codeq_lambda15": 15,
+      "resnet20_cifar10_w4_codeq_lambda18": 18
+    },
+    "x_ticks": [1, 10, 18]
+  },
+  "allocation": {
+    "group": "simplevit_cifar10_mp"
+  },
+  "quantizers": {
+    "bits": 3,
+    "threshold": 0.55
+  },
+  "schematic": {},
+  "kernel": {
+    "rows": 8,
+    "shapes": {
+      "Q/O": [4096, 4096],
+      "K/V": [1024, 4096],
+      "Gate/up": [14336, 4096],
+      "Down": [4096, 14336]
+    },
+    "methods": {
+      "fp16": "cuBLASLt FP16",
+      "marlin": "CoDeQ / Marlin",
+      "flash": "CoDeQ / Flash-LLM",
+      "spinfer": "CoDeQ / SpInfer",
+      "cusparse": "cuSPARSE CSR"
+    },
+    "sparsities": [0, 0.5, 0.8, 0.9, 0.95, 0.99],
+    "focus_sparsities": [0.95],
+    "title": "T=8, A100-SXM4-40GB"
+  }
+}
